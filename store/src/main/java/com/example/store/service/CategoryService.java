@@ -46,6 +46,9 @@ public class CategoryService {
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = getOrThrow(id);
         String name = request.name().trim();
+        if (categoryRepository.existsByNameIgnoreCaseAndIdNot(name, id)) {
+            throw new ConflictException("Category with name '" + name + "' already exists");
+        }
         category.setName(name);
         return toResponse(category);
     }

@@ -85,7 +85,7 @@ public class ProductService {
         product.setStock(request.stock());
         product.setCategory(category);
         product.setSupplier(supplier);
-        return toResponse(productRepository.save(product));
+        return toResponse(product);
     }
 
     @Transactional
